@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linear Inverted Pendulum Control Simulation | Hamilton Bryan</title>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Hamilton Bryan</h1>
+      <p class="muted">M.Eng. Mechanical Engineering (May 2027) — Robotics, Dynamics &amp; Controls</p>
+      <nav>
+        <a href="../index.html">Projects</a>
+        <a href="../about.html">About</a>
+        <a href="../resume.pdf">Resume</a>
+      </nav>
+    </div>
+    <img src="../images/about/headshot.jpg" alt="Hamilton Bryan" class="header-avatar">
+  </header>
+
+  <main>
+    <h1>Linear Inverted Pendulum Control Simulation</h1>
+    <p class="muted">
+      Status: Completed &nbsp;·&nbsp; Python &nbsp;·&nbsp;
+      <a href="https://github.com/hpb07/lipc-sim">View Code on GitHub</a>
+    </p>
+
+    <p>
+      I built an underactuated, nonlinear cart-pole simulation in Python to compare full-state LQR against noisy,
+      partial-sensing LQG (LQR + Kalman filter) with \(\pm 12\text{ N}\) actuator saturation at
+      100 Hz. My introductory controls coursework stopped at SISO systems with perfect signals and
+      PID, so I built this project to develop my skillset in dealing with noisy sensors and 
+      realistic stability margin trade-offs. While cascaded PID is a standard 
+      cart-pole solution, state-space optimal control handles the coupling between cart
+      position and pendulum angle systematically in one controller.
+    </p>
+
+    <figure class="fig-md">
+      <img src="../images/lipc/kinematics_diagram.jpeg" alt="Inverted pendulum on a cart kinematics diagram">
+      <figcaption class="muted">
+        Figure 1. Cart-pole schematic defining cart position \(x\), pendulum angle \(\theta\)
+        from upright vertical, rod length \(l\), and horizontal control force \(u\).
+      </figcaption>
+    </figure>
+
+    <figure class="fig-md">
+      <img src="../images/lipc/lqg_vs_lqr.gif" alt="LQG vs LQR closed-loop animation">
+      <figcaption class="muted">
+        Figure 2. Closed-loop recovery from \(\theta_0 = 15^\circ\) at 0.5 speed (seed=42),
+        comparing noisy LQG output feedback (solid blue, initialized with a \(5^\circ\)
+        estimation error) against full-state LQR with matched process noise (dashed orange).
+      </figcaption>
+    </figure>
+
+    <h2>Key Results</h2>
+    <ul>
+      <li>
+        Across a 40-seed Monte Carlo sweep, all 40 runs stayed balanced, with a maximum peak
+        cart travel of \(0.35\text{ m}\) on a \(\pm 0.5\text{ m}\) rail using only noisy
+        position (\(\sigma_x = 1.0\text{ mm}\)) and angle (\(\sigma_\theta = 0.1^\circ\))
+        encoders.
+      </li>
+      <li>
+        Across the 40 runs, the Kalman filter tracked cart velocity with a full-run RMS error
+        of \(0.0272 \pm 0.0022\text{ m/s}\). Angular velocity had a full-run RMS error of
+        \(6.38 \pm 0.16\text{ °/s}\) (dominated by the initial \(5^\circ\) mismatch) and a
+        steady-state (\(t \ge 1\text{ s}\)) RMS error of \(1.62 \pm 0.14\text{ °/s}\).
+      </li>
+      <li>
+        Adding the observer shrinks the stable gain window and phase margin, though LQG
+        tolerates slightly more pure time delay in continuous time because its crossover
+        frequency drops from \(\approx 35\text{ rad/s}\) to \(\approx 12\text{ rad/s}\).
+        (Continuous-time delay margins exclude the \(\approx 5\text{ ms}\) average delay from
+        holding the input at 100 Hz.)
+      </li>
+    </ul>
+
+    <figure class="fig-sm">
+      <figcaption class="muted" style="margin-bottom: 0.5rem;">
+        Table 1. Closed-loop performance (40-seed Monte Carlo) and linear continuous-time
+        frequency-domain robustness margins.
+      </figcaption>
+      <table>
+        <thead>
+          <tr>
+            <th>Controller</th>
+            <th>Peak |x|</th>
+            <th>min |1 + L(jω)|</th>
+            <th>Phase Margin</th>
+            <th>Delay Margin</th>
+            <th>Gain Window</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Full-state LQR</td>
+            <td>0.312 ± 0.029 m</td>
+            <td>1.0004</td>
+            <td>78.39°</td>
+            <td>38.98 ms</td>
+            <td>0.182 to ∞</td>
+          </tr>
+          <tr>
+            <td>LQG</td>
+            <td>0.287 ± 0.029 m</td>
+            <td>0.5271</td>
+            <td>34.05°</td>
+            <td>48.15 ms</td>
+            <td>0.470 to 3.280</td>
+          </tr>
+        </tbody>
+      </table>
+    </figure>
+
+    <h2>Estimator Performance</h2>
+    <p>
+      To verify the Kalman filter works without direct velocity sensors, I initialized the
+      observer with a deliberate \(5^\circ\) angle error (\(\hat{\theta}_0 = 10^\circ\) vs.
+      \(\theta_0 = 15^\circ\)). In Figure 3, the angular velocity estimate briefly starts with
+      the wrong sign because of that initial error, then catches up to the true plant state
+      within about half a second. After that, LQG tracks nearly the same recovery path as LQR.
+    </p>
+
+    <figure class="fig-md">
+      <img src="../images/lipc/kalman_velocity_tracking.png" alt="True vs estimated velocities from the Kalman filter">
+      <figcaption class="muted">
+        Figure 3. True vs. Kalman-estimated cart velocity (\(\dot{x}\)) and pendulum angular
+        velocity (\(\dot{\theta}\)) during recovery from \(\theta_0 = 15^\circ\) with a
+        \(5^\circ\) initial observer mismatch.
+      </figcaption>
+    </figure>
+
+    <h2>Stability Margins</h2>
+    <p>
+      LQR and LQG look similar in the time domain, though the Nyquist plot (Figure 4) shows the
+      cost of estimating states without velocity sensors. Full-state LQR (dashed blue) stays
+      outside the \(|1 + L| = 1\) exclusion circle with guaranteed robustness, whereas LQG
+      (solid red) dips inside toward the critical point \((-1, 0)\), leaving much less headroom
+      for unmodeled plant or actuator variation before going unstable.
+    </p>
+
+    <figure class="fig-md">
+      <img src="../images/lipc/lqr_vs_lqg_nyquist.png" alt="Open-loop Nyquist plot comparing full-state LQR and LQG">
+      <figcaption class="muted">
+        Figure 4. Open-loop Nyquist plot comparing full-state LQR (dashed blue) against LQG
+        (solid red). LQR remains outside the \(|1 + L| = 1\) exclusion circle, whereas LQG
+        dips inside it toward \((-1, 0)\).
+      </figcaption>
+    </figure>
+
+    <h2>Conclusion</h2>
+    <p>
+      This was a good project for getting hands-on with state-space control, noisy sensing, and
+      actuator limits beyond standard textbook problems. I'm focusing on other projects for now, 
+      but if I return to this later, I'd like to add a discrete-time Kalman filter, Loop 
+      Transfer Recovery (LTR), and an energy-based swing-up controller. All simulation scripts 
+      are available in the
+      <a href="https://github.com/hpb07/lipc-sim">lipc-sim GitHub repository</a>.
+    </p>
+
+    <p class="back-link muted">
+      <a href="../index.html">← Back to Projects</a>
+    </p>
+  </main>
+
+  <footer>
+    <a href="https://github.com/hpb07">GitHub</a> &nbsp;·&nbsp;
+    <a href="https://linkedin.com/in/hamilton-bryan">LinkedIn</a> &nbsp;·&nbsp;
+    <a href="mailto:contact@hpbryan.com">Email</a>
+  </footer>
+
+</body>
+</html>

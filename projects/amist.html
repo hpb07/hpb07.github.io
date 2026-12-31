@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMIST Micro-CT Fixture &amp; Automation | Hamilton Bryan</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Hamilton Bryan</h1>
+      <p class="muted">M.Eng. Mechanical Engineering (May 2027) — Robotics, Dynamics &amp; Controls</p>
+      <nav>
+        <a href="../index.html">Projects</a>
+        <a href="../about.html">About</a>
+        <a href="../resume.pdf">Resume</a>
+      </nav>
+    </div>
+    <img src="../images/about/headshot.jpg" alt="Hamilton Bryan" class="header-avatar">
+  </header>
+
+  <main>
+    <h1>Internship at the Additive Manufacturing Institute of Science and Technology</h1>
+    <p class="muted">
+      Status: Completed (May–Dec 2024) &nbsp;·&nbsp; SolidWorks, Python, CTAn, CTVox &nbsp;·&nbsp;
+      <a href="https://www.mdpi.com/2504-4494/9/7/226">Acknowledged Paper</a>
+    </p>
+
+    <h2>Background</h2>
+    <p>
+      From May to December 2024, I worked as a mechanical engineering intern at the Additive
+      Manufacturing Institute of Science &amp; Technology (AMIST) in Louisville, Kentucky. The lab
+      was running non-destructive micro-CT porosity studies on laser powder bed fusion (LPBF)
+      titanium alloys to better understand how printing parameters, part geometry, and build angle
+      affect internal defects. Figure 1 shows a few of the titanium specimens from the different
+      studies I supported.
+    </p>
+
+    <figure class="fig-md">
+      <img src="../images/amist/samples.jpg" alt="Three LPBF titanium alloy samples">
+      <figcaption class="muted">
+        <strong>Figure 1.</strong> Representative LPBF titanium alloy samples from several porosity
+        and defect-characterization studies I supported at AMIST.
+      </figcaption>
+    </figure>
+
+    <p>
+      My role focused on removing bottlenecks in both the physical scanning workflow and the
+      data-processing side. Between manual sample mounting inside the micro-CT chamber and
+      formatting raw 2D and 3D measurement spreadsheets exported from CTAn (our X-ray scan analysis
+      software) across large factorial Design of Experiments (DOE) matrices, the lab was spending a
+      lot of time on repetitive setup and post-processing work that slowed down analysis.
+    </p>
+
+    <h2>Contributions</h2>
+    <p>
+      On the hardware side, I redesigned the micro-CT sample fixture in SolidWorks to give us
+      repeatable mechanical alignment without interfering with X-ray attenuation. That redesign cut
+      physical scan setup time by 20% and made part-to-part positioning much more consistent across
+      sessions. Figure 2 shows a trace sample mounted in the machine; in that study, we were looking
+      specifically at subsurface pores directly below a single laser trace.
+    </p>
+
+    <figure class="fig-sm">
+      <img src="../images/amist/trace_scan.jpg" alt="Trace sample mounted in the micro-CT machine">
+      <figcaption class="muted">
+        <strong>Figure 2.</strong> Single-trace titanium sample mounted in the micro-CT chamber
+        for subsurface porosity scanning.
+      </figcaption>
+    </figure>
+
+    <p>
+      On the software side, I wrote two Python scripts to automate our scan data processing that 
+      reduced analysis time by roughly 10× compared to the old manual spreadsheet workflow. The first tool
+      reads the exported 2D and 3D CTAn data files to calculate nominal versus actual part volume,
+      percent volume decrease, equivalent spherical pore diameters, pore counts above a 10 µm
+      diameter threshold, overall porosity percentage, and density, then logs each sample directly
+      into an organized Excel workbook.
+    </p>
+    <p>
+      The second tool was built to compare porosity between the upward-facing (up-skin) and
+      downward-facing (down-skin) halves of inclined lattice struts. By using CTAn images where
+      the solid metal is highlighted in white and empty space in black, it traces the center of the
+      solid strut layer by layer to find the straight line running down its middle. Using that line
+      as a boundary, it splits the 3D pores into up-skin and down-skin groups, calculates pore count
+      and volume ratios between the two sides, exports the summary to a spreadsheet, and saves
+      validation plots alongside CTVox visualizations. Figure 3 shows the automated strut axis fit
+      alongside the resulting split pore-centroid plot.
+    </p>
+
+    <figure>
+      <div class="fig-row">
+        <img src="../images/amist/axis_apx.png" alt="Strut axis linear approximation from 2D CTAn solid-layer centroid data">
+        <img src="../images/amist/pore_plot.png" alt="X-Z view of 3D pore centroids segmented by the approximated strut axis">
+      </div>
+      <figcaption class="muted">
+        <strong>Figure 3.</strong> Automated strut axis approximation from 2D CTAn slice data
+        (left) paired with the corresponding 3D pore-centroid plot used to split up-skin and
+        down-skin porosity (right). Near the top of the strut, the horizontal cross-sectional area reduces, and the centroid data begins to
+        deviate from the central axis of the strut.
+      </figcaption>
+    </figure>
+
+    <p>
+      Initial testing across seven representative samples (spanning different parameter sets, strut
+      sizes from 0.25 to 1.25 mm, and build angles of 40°, 55°, and 70°) confirmed the fitted strut
+      axes matched what we saw visually in CTVox renders. My contributions to the porosity analysis
+      and automation pipeline were acknowledged in a
+      <a href="https://www.mdpi.com/2504-4494/9/7/226">published research paper</a>.
+    </p>
+
+    <h2>Conclusion</h2>
+    <p>
+      My time at AMIST was a great lesson in how much practical engineering happens around the core
+      experiment. Before this internship, it was easy to think of research mainly as the big
+      theoretical question. But in practice, repeatable fixtures, clean data management, and clear
+      documentation are what actually make a large study run smoothly.
+    </p>
+    <p>
+      Writing scripts that other researchers would inherit also taught me to think differently
+      about communication and handoffs. Taking the time to organize folder structures, flag edge
+      cases with how scan files were exported, and write a straightforward transition report
+      mattered just as much as getting the math right in the first place. It left me a lot more
+      comfortable bridging physical hardware and lightweight software tools to solve real lab
+      bottlenecks.
+    </p>
+
+    <p class="back-link muted">
+      <a href="../index.html">← Back to Projects</a>
+    </p>
+  </main>
+
+  <footer>
+    <a href="https://github.com/hpb07">GitHub</a> &nbsp;·&nbsp;
+    <a href="https://linkedin.com/in/hamilton-bryan">LinkedIn</a> &nbsp;·&nbsp;
+    <a href="mailto:contact@hpbryan.com">Email</a>
+  </footer>
+
+</body>
+</html>

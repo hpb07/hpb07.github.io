@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hamilton Bryan | Mechanical &amp; Robotics Engineering</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Hamilton Bryan</h1>
+      <p class="muted">M.Eng. Mechanical Engineering (May 2027) — Robotics, Dynamics &amp; Controls</p>
+      <nav>
+        <a href="index.html" class="active">Projects</a>
+        <a href="about.html">About</a>
+        <a href="resume.pdf">Resume</a>
+      </nav>
+    </div>
+    <img src="images/about/headshot.jpg" alt="Hamilton Bryan" class="header-avatar">
+  </header>
+
+  <main>
+
+    <div class="projects-grid">
+
+      <!-- FEATURED PROJECT (spans full width) -->
+      <article class="project project--featured"
+               onmouseover="this.querySelector('.project-thumb').src='images/rrp/rrp_thumbnail_2.gif'"
+               onmouseout="this.querySelector('.project-thumb').src='images/rrp/rrp_thumbnail_2.png'">
+        <div class="project-content">
+          <div class="project-header">
+            <span class="muted project-meta">In Progress · Python · Kinematics</span>
+            <h3><a href="projects/scara.html" class="card-link">3-DOF RRP SCARA Chess Robot</a></h3>
+          </div>
+          <p>
+            I'm building a compact desktop robot to play online chess on a real board to reduce my screen
+            time. So far, I've verified analytical inverse kinematics and 5th-order minimum-jerk
+            trajectories in Python across the full board and graveyard, sized preliminarily around NEMA 17 steppers and
+            a T8 leadscrew.
+          </p>
+          <p class="muted project-links">
+            <a href="https://github.com/hpb07/scara-chess">GitHub</a>
+          </p>
+        </div>
+        <img class="project-thumb" src="images/rrp/rrp_thumbnail_2.png" alt="SCARA simulation">
+      </article>
+
+<!-- PROJECT 2 -->
+      <article class="project"
+               onmouseover="this.querySelector('.project-thumb').src='images/lipc/lipc_thumbnail.gif'"
+               onmouseout="this.querySelector('.project-thumb').src='images/lipc/lipc_thumbnail.png'">
+        <div class="project-content">
+          <div class="project-header">
+            <span class="muted project-meta">Completed · Python · LQR / LQG · Controls</span>
+            <h3><a href="projects/lipc.html" class="card-link">Linear Inverted Pendulum Control Simulation</a></h3>
+          </div>
+          <p>
+            I built a modular Python cart-pole simulation. Starting from nonlinear free-fall validation, I
+            implemented full-state LQR and then partial-sensing LQG using a continuous-time Kalman filter
+            for simulated sensor noise. Across 40 matched-noise Monte Carlo seeds, all runs stayed balanced,
+            with RMS estimation errors of 0.027 m/s (cart velocity, full run) and 1.62°/s (pendulum velocity,
+            steady state). However, LQG's Nyquist robustness margin dropped relative to full-state LQR
+            (min |1 + L| from 1.0004 to 0.5271).
+          </p>
+          <p class="muted project-links">
+            <a href="https://github.com/hpb07/lipc-sim">GitHub</a>
+          </p>
+        </div>
+        <img class="project-thumb" src="images/lipc/lipc_thumbnail.png" alt="LQG vs. LQR Simulation">
+      </article>
+
+      <!-- PROJECT 3 -->
+      <article class="project">
+        <div class="project-content">
+          <div class="project-header">
+            <span class="muted project-meta">In Progress · Qualisys · Minitab · Python</span>
+            <h3><a href="projects/balance.html" class="card-link">Tilt-Board Balance &amp; Cognitive Load Study</a></h3>
+          </div>
+          <p>
+            My research partner and I are studying how tilt-board orientation and cognitive load interact to
+            affect balance using motion capture and repeated-measures ANOVA. To eliminate timing variance
+            during trials, I wrote custom Python software to deliver randomized audio cues automatically.
+          </p>
+          <p class="muted project-links">
+            <a href="https://github.com/hpb07/dual-task-cue-runner">GitHub</a>
+          </p>
+        </div>
+        <img class="project-thumb" src="images/645/iso_fig_tn.jpg" alt="balance trial">
+      </article>
+
+      <!-- PROJECT 4 -->
+      <article class="project"
+               onmouseover="this.querySelector('.project-thumb').src='images/amist/amist_thumbnail.gif'"
+               onmouseout="this.querySelector('.project-thumb').src='images/amist/amist_thumbnail.png'">
+        <div class="project-content">
+          <div class="project-header">
+            <span class="muted project-meta">Completed · 2024 · SolidWorks · Python</span>
+            <h3><a href="projects/amist.html" class="card-link">Internship at the Additive Manufacturing Institute of Science and Technology</a></h3>
+          </div>
+          <p>
+            During my internship at AMIST, I redesigned a micro-CT sample fixture for LPBF titanium alloys
+            that cut setup time by 20%. I also replaced manual spreadsheet formatting with Python scripts
+            that ran 10× faster across our porosity test matrices.
+          </p>
+        </div>
+        <img class="project-thumb" src="images/amist/amist_thumbnail.png" alt="LPBF titanium printing">
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <a href="https://github.com/hpb07">GitHub</a> &nbsp;·&nbsp;
+    <a href="https://linkedin.com/in/hamilton-bryan">LinkedIn</a> &nbsp;·&nbsp;
+    <a href="mailto:contact@hpbryan.com">Email</a>
+  </footer>
+
+</body>
+</html>

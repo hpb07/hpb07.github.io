@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-DOF RRP SCARA Chess Robot | Hamilton Bryan</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Hamilton Bryan</h1>
+      <p class="muted">M.Eng. Mechanical Engineering (May 2027) — Robotics, Dynamics &amp; Controls</p>
+      <nav>
+        <a href="../index.html">Projects</a>
+        <a href="../about.html">About</a>
+        <a href="../resume.pdf">Resume</a>
+      </nav>
+    </div>
+    <img src="../images/about/headshot.jpg" alt="Hamilton Bryan" class="header-avatar">
+  </header>
+
+  <main>
+    <h1>3-DOF RRP SCARA Chess Robot</h1>
+    <p class="muted">
+      Status: In Progress &nbsp;·&nbsp; Python, Kinematics, Actuator Sizing &nbsp;·&nbsp; 
+      <a href="https://github.com/hpb07/scara-chess">GitHub</a>
+    </p>
+
+    <h2>Problem and Motivation</h2>
+    <p>
+      I like playing chess online, but I don't want to spend even more hours staring at a screen.
+      My goal with this project is to build a compact desktop robot that can play out online games
+      on a real physical board and handle both standard moves and captures repeatably without needing
+      to over-build the hardware. Since chess is fundamentally a flat pick-and-place problem with a
+      single vertical lift to clear neighboring pieces, I wanted to keep the kinematics, controls,
+      and bill of materials proportional to the task rather than designing a six-axis arm that the
+      board geometry never really calls for.
+    </p>
+
+    <h2>Design Approach</h2>
+    <p>
+      I looked at a 6-DOF articulated arm first and ruled it out quickly since it adds unnecessary
+      inverse kinematics overhead, extra elbow and wrist singularities, and constant gravity torque
+      on the shoulder motors during horizontal sweeps. I also considered a 4-DOF RRPR layout, but
+      wrist rotation is redundant when picking up radially symmetric chess pieces with a two-jaw
+      gripper. Going with a 3-DOF RRP SCARA architecture completely decouples vertical Z-axis lift
+      from planar positioning. The prismatic column takes the gravity load structurally instead of
+      putting it on the planar motors, and the analytical inverse kinematics reduce to a closed-form
+      geometric solution with no iterative solver needed.
+    </p>
+    <p>
+      Before ordering any hardware, I built and verified the kinematic chain, workspace bounds, and
+      motion profiles in Python (<code>rrp_scara_chess_sim.py</code>). Forward kinematics map the
+      two revolute joint angles and prismatic lift height to end-effector position in the board
+      frame, while the analytical inverse kinematics solve for both elbow-up and elbow-down branches
+      directly. I sized the workspace envelope to cover the full 8×8 playing surface as well as a
+      two-row graveyard along the side of the board for captured pieces.
+    </p>
+    <p>
+      For motion planning, I used 5th-order minimum-jerk polynomials (10u³ − 15u⁴ + 6u⁵) instead of
+      trapezoidal velocity profiles to avoid infinite jerk and vibration on lightweight 3D-printed
+      links. Enforcing zero velocity and zero acceleration at both pick and place endpoints keeps
+      tall pieces from tipping during liftoff and release. I also modeled closed-loop Jacobian
+      control alongside the trajectory generator to check tracking behavior and estimate peak torque
+      and force demands. Based on those numbers, I'm preliminarily sizing with
+      NEMA 17 stepper motors with GT2 timing belts for the two planar axes, a T8 leadscrew on the Z-axis to carry the
+      vertical load (lead still to be chosen, since it trades self-locking against speed), an MG90S micro servo gripper, and a regulated 12 V 5 A DC
+      power supply.
+    </p>
+
+    <h2>Results</h2>
+    <p>
+      My first workspace check caught a reach bound violation at r = 0.445 m for the far corner of
+      the board and graveyard layout. Adjusting the link lengths cleared the boundary issue, and the
+      planned paths keep the gripper at least 117 mm from the base axis. With that updated geometry,
+      every square and graveyard slot passes the reach check, and a simulated e4×d5 capture runs
+      without hitting workspace limits or planar singularities. Figure 1 shows that capture, driven by
+      the minimum-jerk planner and a Jacobian correction loop, with analytical inverse kinematics
+      setting the starting pose.
+    </p>
+
+    <figure>
+      <img src="../images/rrp/rrp_chess_sim.gif" alt="3-DOF RRP SCARA chess robot simulation">
+      <figcaption class="muted">
+        <strong>Figure 1.</strong> Planar and vertical motion of the 3-DOF RRP SCARA manipulator
+        executing a simulated capture sequence using 5th-order minimum-jerk, straight-line Cartesian
+        trajectories tracked by a Jacobian correction loop.
+      </figcaption>
+    </figure>
+
+    <p>
+      The joint angle, velocity, and torque curves stay bounded throughout each
+      transfer. That suggests these trajectories are a reasonable starting point for open-loop stepper
+      bring-up, once I correct the torque model and check them against real motor speed limits, while
+      keeping a clean baseline for closed-loop testing later.
+    </p>
+
+    <h2>Conclusions</h2>
+    <p>
+      Right now, my simulation assumes rigid links, zero belt backlash, and idealized step tracking.
+      On real hardware, deflection in 3D-printed arms and minor belt compliance during hard
+      deceleration will add positioning error at the tip, which matters when squeezing between
+      standing pieces. Next, I'll finalize the CAD tolerances, print the structural links for
+      benchtop assembly, and run single-axis step-response and repeatability tests across the board.
+      Once the mechanical accuracy is dialed in, I plan to add camera-based board localization and a
+      compliant gripper interface for closed-loop physical play.
+    </p>
+
+    <p class="back-link muted">
+      <a href="../index.html">← Back to Projects</a>
+    </p>
+  </main>
+
+  <footer>
+    <a href="https://github.com/hpb07">GitHub</a> &nbsp;·&nbsp;
+    <a href="https://linkedin.com/in/hamilton-bryan">LinkedIn</a> &nbsp;·&nbsp;
+    <a href="mailto:contact@hpbryan.com">Email</a>
+  </footer>
+
+</body>
+</html>

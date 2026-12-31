@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tilt-Board Balance Study | Hamilton Bryan</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Hamilton Bryan</h1>
+      <p class="muted">M.Eng. Mechanical Engineering (May 2027) — Robotics, Dynamics &amp; Controls</p>
+      <nav>
+        <a href="../index.html">Projects</a>
+        <a href="../about.html">About</a>
+        <a href="../resume.pdf">Resume</a>
+      </nav>
+    </div>
+    <img src="../images/about/headshot.jpg" alt="Hamilton Bryan" class="header-avatar">
+  </header>
+
+  <main>
+    <h1>Tilt-Board Balance &amp; Cognitive Load Study</h1>
+    <p class="muted">
+      Status: Data Collection In Progress &nbsp;·&nbsp; Qualisys, Minitab, Python &nbsp;·&nbsp;
+      <a href="https://github.com/hpb07/dual-task-cue-runner">GitHub</a>
+    </p>
+
+    <h2>Problem and Motivation</h2>
+    <p>
+      Human postural stability depends on continuous neuromuscular feedback, yet in the real world
+      we rarely balance along a single anatomical axis or with zero distractions. In this graduate
+      biomechanics study, my research partner and I are looking at how directional stability constraints
+      on an unstable tilt-board interact with concurrent cognitive load, using optical motion capture
+      to quantify balance performance instead of relying on subjective assessments.
+    </p>
+
+    <h2>Design Approach</h2>
+    <p>
+      We set up testing across three tilt-board orientations (fore-aft, medial-lateral, and 45°
+      diagonal) to isolate differences between sagittal, frontal, and coupled multi-axis balance
+      strategies. Pairing those orientations with three cognitive conditions (no task, 2-Back, and
+      Serial-7s) lets us step up working-memory and attentional demand. We chose a repeated-measures
+      experimental design so each participant acts as their own baseline, cutting down the noise
+      from individual anthropometric and balance-skill differences while keeping the required sample
+      size manageable.
+    </p>
+    <p>
+      We configured optical motion capture marker layouts in Qualisys to track tilt-board
+      kinematics and postural motion reliably across all three board orientations. To remove
+      experimenter timing variance during cognitive trials, I wrote custom Python software using
+      text-to-speech synthesis (<code>pyttsx3</code>) to deliver randomized Serial-7 and 2-Back audio
+      prompts at standardized intervals while logging trial metadata automatically. On the analysis
+      side, we will be building repeated-measures ANOVA models in Minitab to separate main effects of board
+      orientation, cognitive load, and their interaction.
+    </p>
+
+    <h2>Progress</h2>
+    <p>
+      Our experimental protocol, marker set, automated prompt software, and statistical analysis
+      templates are fully configured and verified ahead of full participant data collection. Figure 1
+      shows the tilt-board and reflective marker setup we're using to capture participant posture and board
+      orientation at the same time.
+    </p>
+
+    <figure class="fig-sm">
+      <img src="../images/645/iso_fig.jpg" alt="Isometric balance project human subject">
+      <figcaption class="muted">
+        <strong>Figure 1.</strong> Isometric view of the tilt-board balance experimental setup used
+        with Qualisys optical motion capture during dual-task trials.
+      </figcaption>
+    </figure>
+
+    <p>
+      Because participant data collection is still underway, final statistical significance values
+      and interaction trends are pending. We are keeping an eye on in-trial learning effects and
+      mental fatigue across repeated conditions, using condition randomization and rest intervals to
+      mitigate both. Next, we will finish Spring 2027 human-subjects data collection, process the
+      full motion-capture dataset, run the final repeated-measures ANOVA in Minitab, and compile
+      the final research report.
+    </p>
+
+    <p class="back-link muted">
+      <a href="../index.html">← Back to Projects</a>
+    </p>
+  </main>
+
+  <footer>
+    <a href="https://github.com/hpb07">GitHub</a> &nbsp;·&nbsp;
+    <a href="https://linkedin.com/in/hamilton-bryan">LinkedIn</a> &nbsp;·&nbsp;
+    <a href="mailto:contact@hpbryan.com">Email</a>
+  </footer>
+
+</body>
+</html>
